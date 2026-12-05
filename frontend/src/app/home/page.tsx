@@ -86,7 +86,7 @@ export default function Home() {
         headers: {
           "Authorization": `Bearer ${token}`
         }
-      }, 8000);
+      }, 20000);
 
       if (res.ok) {
         const data = await res.json();
@@ -142,7 +142,11 @@ export default function Home() {
         setSituations([]);
       }
     } catch (e) {
-      console.error("Failed to load situations:", e);
+      if (e instanceof DOMException && e.name === "AbortError") {
+        console.warn("Situations load timed out — backend may be slow. Showing empty list.");
+      } else {
+        console.error("Failed to load situations:", e);
+      }
       setSituations([]);
     } finally {
       setLoadingSituations(false);

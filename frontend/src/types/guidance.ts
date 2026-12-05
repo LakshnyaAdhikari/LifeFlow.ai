@@ -26,19 +26,25 @@ export interface GuidanceResponse {
     confidence: {
         score: number;
         reliability: "high" | "medium" | "low" | string;
-        explanation: string;
-        breakdown: {
-            llm: number;
-            retrieval: number;
-            historical: number;
+        explanation?: string;
+        breakdown?: {
+            llm?: number;
+            retrieval?: number;
+            evidence?: number;
+            router?: number;
+            historical?: number; // legacy, may not be present
         };
     };
     caveats: string[];
     cross_domain_insights: string[];
     metadata: {
-        session_id: number;
-        chunks_retrieved: number;
-        domain: string;
+        session_id?: number;
+        chunks_retrieved?: number;
+        domain?: string;
+        needs_clarification?: boolean;
+        clarification_message?: string;
+        clarification_questions?: unknown[];
+        [key: string]: unknown;
     };
 }
 

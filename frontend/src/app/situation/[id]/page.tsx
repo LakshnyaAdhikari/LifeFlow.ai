@@ -1070,42 +1070,66 @@ export default function SituationPage() {
                                 <p className="mt-3 text-xs text-muted-foreground">{guidance.confidence.explanation}</p>
 
                                 <div className="mt-4 space-y-2 text-xs">
-                                    <div>
-                                        <div className="mb-1 flex justify-between">
-                                            <span>Model</span>
-                                            <span>{(guidance.confidence.breakdown.llm * 100).toFixed(0)}%</span>
-                                        </div>
-                                        <div className="h-1.5 rounded bg-muted">
-                                            <div
-                                                className="h-1.5 rounded bg-primary/70"
-                                                style={{ width: `${guidance.confidence.breakdown.llm * 100}%` }}
-                                            />
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div className="mb-1 flex justify-between">
-                                            <span>Retrieval</span>
-                                            <span>{(guidance.confidence.breakdown.retrieval * 100).toFixed(0)}%</span>
-                                        </div>
-                                        <div className="h-1.5 rounded bg-muted">
-                                            <div
-                                                className="h-1.5 rounded bg-primary/70"
-                                                style={{ width: `${guidance.confidence.breakdown.retrieval * 100}%` }}
-                                            />
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div className="mb-1 flex justify-between">
-                                            <span>Historical</span>
-                                            <span>{(guidance.confidence.breakdown.historical * 100).toFixed(0)}%</span>
-                                        </div>
-                                        <div className="h-1.5 rounded bg-muted">
-                                            <div
-                                                className="h-1.5 rounded bg-primary/70"
-                                                style={{ width: `${guidance.confidence.breakdown.historical * 100}%` }}
-                                            />
-                                        </div>
-                                    </div>
+                                    {guidance.confidence.breakdown && (
+                                        <>
+                                            {guidance.confidence.breakdown.llm !== undefined && (
+                                                <div>
+                                                    <div className="mb-1 flex justify-between">
+                                                        <span>Model</span>
+                                                        <span>{((guidance.confidence.breakdown.llm ?? 0) * 100).toFixed(0)}%</span>
+                                                    </div>
+                                                    <div className="h-1.5 rounded bg-muted">
+                                                        <div
+                                                            className="h-1.5 rounded bg-primary/70"
+                                                            style={{ width: `${(guidance.confidence.breakdown.llm ?? 0) * 100}%` }}
+                                                        />
+                                                    </div>
+                                                </div>
+                                            )}
+                                            {guidance.confidence.breakdown.retrieval !== undefined && (
+                                                <div>
+                                                    <div className="mb-1 flex justify-between">
+                                                        <span>Retrieval</span>
+                                                        <span>{((guidance.confidence.breakdown.retrieval ?? 0) * 100).toFixed(0)}%</span>
+                                                    </div>
+                                                    <div className="h-1.5 rounded bg-muted">
+                                                        <div
+                                                            className="h-1.5 rounded bg-primary/70"
+                                                            style={{ width: `${(guidance.confidence.breakdown.retrieval ?? 0) * 100}%` }}
+                                                        />
+                                                    </div>
+                                                </div>
+                                            )}
+                                            {guidance.confidence.breakdown.evidence !== undefined && (
+                                                <div>
+                                                    <div className="mb-1 flex justify-between">
+                                                        <span>Evidence</span>
+                                                        <span>{((guidance.confidence.breakdown.evidence ?? 0) * 100).toFixed(0)}%</span>
+                                                    </div>
+                                                    <div className="h-1.5 rounded bg-muted">
+                                                        <div
+                                                            className="h-1.5 rounded bg-primary/70"
+                                                            style={{ width: `${(guidance.confidence.breakdown.evidence ?? 0) * 100}%` }}
+                                                        />
+                                                    </div>
+                                                </div>
+                                            )}
+                                            {guidance.confidence.breakdown.router !== undefined && (
+                                                <div>
+                                                    <div className="mb-1 flex justify-between">
+                                                        <span>Router</span>
+                                                        <span>{((guidance.confidence.breakdown.router ?? 0) * 100).toFixed(0)}%</span>
+                                                    </div>
+                                                    <div className="h-1.5 rounded bg-muted">
+                                                        <div
+                                                            className="h-1.5 rounded bg-primary/70"
+                                                            style={{ width: `${(guidance.confidence.breakdown.router ?? 0) * 100}%` }}
+                                                        />
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </>
+                                    )}
                                 </div>
                             </div>
                         )}
