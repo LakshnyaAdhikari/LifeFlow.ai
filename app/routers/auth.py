@@ -420,6 +420,8 @@ def refresh_token(payload: RefreshTokenRequest, db: Session = Depends(get_db)):
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Token refresh failed: {str(e)}"
         )
+
+@router.post("/send-otp")
 def send_otp(payload: ResendOTPRequest, db: Session = Depends(get_db)):
     """Resend OTP to user's email"""
     try:
