@@ -1,4 +1,5 @@
 "use client";
+import { API_BASE } from "@/lib/api";
 
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -82,7 +83,7 @@ export default function Home() {
     }
 
     try {
-      const res = await fetchWithTimeout("http://127.0.0.1:8000/situations", {
+      const res = await fetchWithTimeout("${API_BASE}/situations", {
         headers: {
           "Authorization": `Bearer ${token}`
         }
@@ -115,7 +116,7 @@ export default function Home() {
         const withProgress = await Promise.all(
           normalized.map(async (situation) => {
             try {
-              const detailRes = await fetchWithTimeout(`http://127.0.0.1:8000/situations/${situation.id}`, {
+              const detailRes = await fetchWithTimeout(`${API_BASE}/situations/${situation.id}`, {
                 headers: {
                   "Authorization": `Bearer ${token}`
                 }
@@ -163,7 +164,7 @@ export default function Home() {
 
     try {
       console.log("📡 Sending request to /intake/resolve...");
-      const res = await fetch("http://127.0.0.1:8000/intake/resolve", {
+      const res = await fetch("${API_BASE}/intake/resolve", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

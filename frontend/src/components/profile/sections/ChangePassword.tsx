@@ -1,4 +1,5 @@
 "use client";
+import { API_BASE } from "@/lib/api";
 
 import { Lock, Phone, AlertCircle, Loader2 } from "lucide-react";
 import { useState } from "react";
@@ -62,7 +63,7 @@ export default function ChangePassword() {
             const token = localStorage.getItem("access_token");
             if (!token) return;
 
-            const res = await fetch("http://127.0.0.1:8000/auth/change-password", {
+            const res = await fetch("${API_BASE}/auth/change-password", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

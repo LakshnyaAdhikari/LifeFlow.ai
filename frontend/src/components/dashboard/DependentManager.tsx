@@ -1,4 +1,5 @@
 "use client";
+import { API_BASE } from "@/lib/api";
 
 import { useState, useEffect } from "react";
 import { UserPlus, UserCircle, Trash2, Heart, Shield } from "lucide-react";
@@ -29,7 +30,7 @@ export default function DependentManager() {
     const fetchDependents = async () => {
         const token = localStorage.getItem("access_token");
         try {
-            const res = await fetch("http://127.0.0.1:8000/dashboard/dependents", {
+            const res = await fetch("${API_BASE}/dashboard/dependents", {
                 headers: { "Authorization": `Bearer ${token}` }
             });
             if (res.ok) {
@@ -47,7 +48,7 @@ export default function DependentManager() {
         e.preventDefault();
         const token = localStorage.getItem("access_token");
         try {
-            const res = await fetch("http://127.0.0.1:8000/dashboard/dependents", {
+            const res = await fetch("${API_BASE}/dashboard/dependents", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

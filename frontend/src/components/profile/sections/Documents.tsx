@@ -1,4 +1,5 @@
 "use client";
+import { API_BASE } from "@/lib/api";
 
 import { 
     Upload, FileText, Download, Trash2, Plus, File,
@@ -47,7 +48,7 @@ export default function Documents() {
         // const fetchDocuments = async () => {
         //     try {
         //         const token = localStorage.getItem("access_token");
-        //         const res = await fetch("http://127.0.0.1:8000/api/documents", {
+        //         const res = await fetch("${API_BASE}/api/documents", {
         //             headers: { "Authorization": `Bearer ${token}` }
         //         });
         //         const data = await res.json();

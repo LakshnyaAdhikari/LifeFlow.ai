@@ -1,4 +1,5 @@
 "use client";
+import { API_BASE } from "@/lib/api";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -101,7 +102,7 @@ export default function FollowUpChatbot({
         setLoading(true);
 
         try {
-            const res = await fetch("http://127.0.0.1:8000/guidance/followup-chat", {
+            const res = await fetch("${API_BASE}/guidance/followup-chat", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

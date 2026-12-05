@@ -1,9 +1,9 @@
 "use client";
+import { API_BASE } from "@/lib/api";
 
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 
-const API_BASE = "http://127.0.0.1:8000";
 const ACCESS_COOKIE_MAX_AGE = 60 * 240; // 4h in seconds
 
 interface User {

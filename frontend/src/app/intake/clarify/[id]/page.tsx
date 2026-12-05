@@ -1,4 +1,5 @@
 "use client";
+import { API_BASE } from "@/lib/api";
 
 import { useState, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
@@ -43,7 +44,7 @@ export default function ClarifyPage() {
         }
 
         try {
-            const res = await fetch(`http://127.0.0.1:8000/situations/${params.id}`, {
+            const res = await fetch(`${API_BASE}/situations/${params.id}`, {
                 headers: { "Authorization": `Bearer ${token}` }
             });
 
@@ -79,7 +80,7 @@ export default function ClarifyPage() {
             }));
 
             // Trigger RAG Generation
-            const res = await fetch("http://127.0.0.1:8000/guidance/suggestions", {
+            const res = await fetch("${API_BASE}/guidance/suggestions", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

@@ -1,4 +1,5 @@
 "use client";
+import { API_BASE } from "@/lib/api";
 
 import { Heart, Star } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -12,7 +13,7 @@ export default function StarredChats() {
         // const fetchStarredChats = async () => {
         //     try {
         //         const token = localStorage.getItem("access_token");
-        //         const res = await fetch("http://127.0.0.1:8000/api/starred-chats", {
+        //         const res = await fetch("${API_BASE}/api/starred-chats", {
         //             headers: { "Authorization": `Bearer ${token}` }
         //         });
         //         const data = await res.json();

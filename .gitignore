@@ -24,10 +24,9 @@ wheels/
 .installed.cfg
 *.egg
 
-# Database
-*.db
-*.sqlite3
-lifeflow.db
+# Database — keep .db files for Railway initial deploy
+# *.db
+*.sqlite3-journal
 
 
 # Logs and Debug
@@ -164,3 +163,7 @@ verify_*.py
 
 
 .env
+
+# Deployment temp scripts
+replace_api.py
+test_email.py

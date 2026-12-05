@@ -1,4 +1,5 @@
 "use client";
+import { API_BASE } from "@/lib/api";
 
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
@@ -17,7 +18,7 @@ export default function LandingPage() {
 
         try {
             // Call the intake/resolve API
-            const res = await fetch("http://127.0.0.1:8000/intake/resolve", {
+            const res = await fetch("${API_BASE}/intake/resolve", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ user_message: query }),

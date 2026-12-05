@@ -1,4 +1,5 @@
 "use client";
+import { API_BASE } from "@/lib/api";
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
@@ -18,7 +19,7 @@ export default function JourneyPage() {
     const fetchJourney = async () => {
         try {
             const token = localStorage.getItem("access_token");
-            const res = await fetch(`http://127.0.0.1:8000/workflows/${id}/journey_map`, {
+            const res = await fetch(`${API_BASE}/workflows/${id}/journey_map`, {
                 headers: {
                     "Authorization": `Bearer ${token}`
                 }
@@ -46,7 +47,7 @@ export default function JourneyPage() {
                 data: { doc_id: "mock_doc_123", notes: "User clicked done" }
             };
 
-            const res = await fetch(`http://127.0.0.1:8000/workflows/${id}/steps/${nodeId}/submit`, {
+            const res = await fetch(`${API_BASE}/workflows/${id}/steps/${nodeId}/submit`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

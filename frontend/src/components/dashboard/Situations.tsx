@@ -1,4 +1,5 @@
 "use client";
+import { API_BASE } from "@/lib/api";
 
 import { useState, useEffect } from "react";
 import { MessageSquare, CheckCircle2, AlertCircle, Clock, Filter, ChevronRight } from "lucide-react";
@@ -24,7 +25,7 @@ export default function SituationsTab() {
     const fetchSituations = async () => {
         const token = localStorage.getItem("access_token");
         try {
-            const res = await fetch("http://127.0.0.1:8000/situations", {
+            const res = await fetch("${API_BASE}/situations", {
                 headers: { "Authorization": `Bearer ${token}` }
             });
             if (res.ok) {

@@ -1,4 +1,5 @@
 "use client";
+import { API_BASE } from "@/lib/api";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
@@ -295,7 +296,7 @@ export default function SituationPage() {
         setError(null);
 
         try {
-            const res = await fetch("http://127.0.0.1:8000/guidance/suggestions", {
+            const res = await fetch("${API_BASE}/guidance/suggestions", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -338,7 +339,7 @@ export default function SituationPage() {
         }
 
         try {
-            const res = await fetch(`http://127.0.0.1:8000/situations/${situationId}`, {
+            const res = await fetch(`${API_BASE}/situations/${situationId}`, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },
@@ -462,7 +463,7 @@ export default function SituationPage() {
 
             setSavingStepId(completedStep.id);
             try {
-                const res = await fetch(`http://127.0.0.1:8000/situations/${situationId}/update`, {
+                const res = await fetch(`${API_BASE}/situations/${situationId}/update`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",

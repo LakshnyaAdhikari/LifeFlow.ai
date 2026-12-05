@@ -1,4 +1,5 @@
 "use client";
+import { API_BASE } from "@/lib/api";
 
 import { useState } from "react";
 import { Mail, Phone, MapPin, Calendar, Users, Edit2, Save, X } from "lucide-react";
@@ -30,7 +31,7 @@ export default function AccountDetails() {
             const token = localStorage.getItem("access_token");
             if (!token) return;
 
-            const res = await fetch("http://127.0.0.1:8000/auth/profile", {
+            const res = await fetch("${API_BASE}/auth/profile", {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",

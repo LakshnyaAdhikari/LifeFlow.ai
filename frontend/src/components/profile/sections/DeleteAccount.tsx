@@ -1,4 +1,5 @@
 "use client";
+import { API_BASE } from "@/lib/api";
 
 import { AlertTriangle, Trash2, Loader2 } from "lucide-react";
 import { useState } from "react";
@@ -29,7 +30,7 @@ export default function DeleteAccount() {
                 return;
             }
 
-            const res = await fetch("http://127.0.0.1:8000/auth/delete-account", {
+            const res = await fetch("${API_BASE}/auth/delete-account", {
                 method: "DELETE",
                 headers: {
                     "Authorization": `Bearer ${token}`

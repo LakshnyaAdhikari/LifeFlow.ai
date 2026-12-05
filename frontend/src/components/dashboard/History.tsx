@@ -1,4 +1,5 @@
 "use client";
+import { API_BASE } from "@/lib/api";
 
 import { useState, useEffect } from "react";
 import { History, Search, MessageSquare, Calendar, ChevronRight, Filter } from "lucide-react";
@@ -25,7 +26,7 @@ export default function HistoryTab() {
     const fetchHistory = async () => {
         const token = localStorage.getItem("access_token");
         try {
-            const res = await fetch("http://127.0.0.1:8000/dashboard/history", {
+            const res = await fetch("${API_BASE}/dashboard/history", {
                 headers: { "Authorization": `Bearer ${token}` }
             });
             if (res.ok) {

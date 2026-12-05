@@ -1,4 +1,5 @@
 "use client";
+import { API_BASE } from "@/lib/api";
 
 import { useEffect, useState } from "react";
 import {
@@ -28,7 +29,7 @@ export default function Overview({ user }: { user: any }) {
     const fetchStats = async () => {
         const token = localStorage.getItem("access_token");
         try {
-            const res = await fetch("http://127.0.0.1:8000/dashboard/stats", {
+            const res = await fetch("${API_BASE}/dashboard/stats", {
                 headers: { "Authorization": `Bearer ${token}` }
             });
             if (res.ok) {
