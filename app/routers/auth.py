@@ -225,9 +225,15 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)):
 @router.post("/login-simple", response_model=TokenResponse)
 def login_simple(payload: SimpleLoginRequest, db: Session = Depends(get_db)):
     """
-    Simplified login for development (skips OTP verification).
-    WARNING: Only use in development!
+    Simplified login — only available when ALLOW_SIMPLE_LOGIN=true in .env.
+    Should never be enabled in production.
     """
+    import os
+    if os.getenv("ALLOW_SIMPLE_LOGIN", "false").lower() != "true":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="This endpoint is disabled."
+        )
     try:
         email = payload.email.lower().strip()
 
