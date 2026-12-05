@@ -31,10 +31,10 @@ export default function SettingsTab() {
                             </div>
                         </div>
                         <div className="space-y-1">
-                            <label className="text-sm font-medium text-muted-foreground">Phone Number</label>
+                            <label className="text-sm font-medium text-muted-foreground">Email Address</label>
                             <div className="font-medium p-3 bg-muted/50 rounded-lg border border-border flex items-center gap-2">
                                 <Phone className="w-4 h-4 text-muted-foreground" />
-                                {user.phone}
+                                {user.email}
                             </div>
                         </div>
                         <div className="space-y-1">
