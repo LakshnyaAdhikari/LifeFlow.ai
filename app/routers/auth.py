@@ -332,7 +332,88 @@ def verify_otp(payload: VerifyOTPRequest, db: Session = Depends(get_db)):
             detail=f"Verification failed: {str(e)}"
         )
 
-@router.post("/send-otp")
+class RefreshTokenRequest(BaseModel):
+    refresh_token: str
+
+
+@router.post("/refresh", response_model=TokenResponse)
+def refresh_token(payload: RefreshTokenRequest, db: Session = Depends(get_db)):
+    """
+    Exchange a valid refresh token for a new access + refresh token pair.
+    Old refresh token is invalidated.
+    """
+    try:
+        token_data = decode_token(payload.refresh_token)
+
+        if token_data.get("type") != "refresh":
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid token type"
+            )
+
+        user_id = token_data.get("user_id")
+        if not user_id:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid token"
+            )
+
+        # Check session exists and is not revoked
+        session = db.query(UserSession).filter(
+            UserSession.refresh_token == payload.refresh_token,
+            UserSession.is_revoked == False
+        ).first()
+
+        if not session:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Refresh token not found or already revoked"
+            )
+
+        user = db.query(User).filter(User.id == user_id).first()
+        if not user:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="User not found"
+            )
+
+        # Revoke old session
+        session.is_revoked = True
+        db.commit()
+
+        # Issue new tokens
+        new_access_token = create_access_token({"user_id": user.id})
+        new_refresh_token = create_refresh_token({"user_id": user.id})
+
+        new_session = UserSession(
+            user_id=user.id,
+            access_token=new_access_token,
+            refresh_token=new_refresh_token,
+            expires_at=datetime.utcnow() + timedelta(days=7)
+        )
+        db.add(new_session)
+        db.commit()
+
+        return TokenResponse(
+            access_token=new_access_token,
+            refresh_token=new_refresh_token,
+            user_id=user.id
+        )
+
+    except HTTPException:
+        raise
+    except ValueError as e:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=str(e)
+        )
+    except Exception as e:
+        import traceback
+        print(f"Token refresh error: {traceback.format_exc()}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Token refresh failed: {str(e)}"
+        )
 def send_otp(payload: ResendOTPRequest, db: Session = Depends(get_db)):
     """Resend OTP to user's email"""
     try:

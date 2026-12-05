@@ -1,46 +1,49 @@
 import { NextResponse, NextRequest } from 'next/server';
 
+// Routes that require authentication
+const PROTECTED_ROUTES = [
+    '/home',
+    '/dashboard',
+    '/profile',
+    '/intake',
+    '/situation',
+    '/journey',
+    '/guidance',
+];
+
+// Auth pages — logged-in users should be bounced away from these
+const AUTH_ROUTES = [
+    '/auth/login',
+    '/auth/signup',
+    '/auth/verify-otp',
+];
+
 export function middleware(request: NextRequest) {
     const token = request.cookies.get('access_token');
     const { pathname } = request.nextUrl;
 
-    // Define public routes
-    const isPublicRoute =
-        pathname === '/' ||
-        pathname.startsWith('/auth/') ||
-        pathname.includes('.') || // Allow static files
-        pathname.startsWith('/_next/');
+    const isProtected = PROTECTED_ROUTES.some(route => pathname.startsWith(route));
+    const isAuthPage = AUTH_ROUTES.some(route => pathname.startsWith(route));
 
-    if (!token && !isPublicRoute) {
-        // Redirect unauthenticated users to landing page
+    // No token + trying to access a protected page → redirect to landing
+    if (!token && isProtected) {
         const url = request.nextUrl.clone();
         url.pathname = '/';
         return NextResponse.redirect(url);
     }
 
-    if (token && isPublicRoute && pathname !== '/') {
-        // Already logged in, redirect away from auth pages
-        // Exception: landing page remains accessible
-        if (pathname.startsWith('/auth/')) {
-            const url = request.nextUrl.clone();
-            url.pathname = '/home';
-            return NextResponse.redirect(url);
-        }
+    // Has token + trying to access login/signup → redirect to home
+    if (token && isAuthPage) {
+        const url = request.nextUrl.clone();
+        url.pathname = '/home';
+        return NextResponse.redirect(url);
     }
 
     return NextResponse.next();
 }
 
-// See "Matching Paths" below to learn more
 export const config = {
     matcher: [
-        /*
-         * Match all request paths except for the ones starting with:
-         * - api (API routes)
-         * - _next/static (static files)
-         * - _next/image (image optimization files)
-         * - favicon.ico (favicon file)
-         */
         '/((?!api|_next/static|_next/image|favicon.ico).*)',
     ],
 };
